@@ -160,7 +160,61 @@ Decision Tree         | Accuracy: 74.16% | ROC-AUC: 73.41%
 
 ---
 
-## 💡 Technologies & Libraries
+## � Visualizations & Analysis
+
+### Performance Comparison Overview
+![Performance Comparison](visualizations/performance_comparison.png)
+
+This chart compares all four models across the five key evaluation metrics:
+- **Accuracy**: Gradient Boosting leads with 78.92%
+- **Precision**: Gradient Boosting achieves 63.80%, highest among all models
+- **Recall**: Logistic Regression slightly better at 49.20%
+- **F1-Score**: Gradient Boosting balances precision and recall best at 54.52%
+- **ROC-AUC**: Gradient Boosting excels with 83.23%
+
+---
+
+### Confusion Matrices - Model Performance Breakdown
+![Confusion Matrices](visualizations/confusion_matrices.png)
+
+**Understanding the Confusion Matrices:**
+- **True Negatives (Yellow, top-left)**: Correctly predicted no churn
+- **False Positives (Dark, top-right)**: Incorrectly predicted churn (Type I error)
+- **False Negatives (Dark, bottom-left)**: Missed churn cases (Type II error - costly!)
+- **True Positives (Yellow, bottom-right)**: Correctly predicted churn
+
+**Key Observations:**
+| Model | No Churn (TN) | False Alarms (FP) | Missed Churns (FN) | Caught Churns (TP) |
+|-------|---------------|-------------------|-------------------|-------------------|
+| **Logistic Regression** | 915 | 120 | 190 | 184 |
+| **Decision Tree** | 838 | 197 | 194 | 180 |
+| **Random Forest** | 898 | 137 | 197 | 177 |
+| **Gradient Boosting** | 934 | 101 | 196 | 178 |
+
+**Winner**: Gradient Boosting minimizes false positives (101) while maintaining good true negatives (934), indicating excellent precision for targeted retention campaigns.
+
+---
+
+### ROC Curves - Discrimination Ability
+![ROC Curves](visualizations/roc_curves.png)
+
+**ROC Curve Interpretation:**
+- **Y-axis (True Positive Rate)**: % of actual churn correctly identified
+- **X-axis (False Positive Rate)**: % of non-churn incorrectly flagged as churn
+- **Best Model**: Curve closest to top-left corner
+- **AUC Score**: Area under the curve (0.5 = random, 1.0 = perfect)
+
+**Ranked by AUC (Best to Worst):**
+1. 🥇 **Gradient Boosting**: AUC = 0.832 - Excellent discrimination
+2. 🥈 **Logistic Regression**: AUC = 0.825 - Very good performance
+3. 🥉 **Random Forest**: AUC = 0.785 - Good performance
+4. **Decision Tree**: AUC = 0.657 - Fair performance (prone to overfitting)
+
+All ensemble models significantly outperform the random classifier (dashed line), demonstrating strong predictive power.
+
+---
+
+## �💡 Technologies & Libraries
 
 | Category | Tools |
 |----------|-------|
@@ -172,19 +226,7 @@ Decision Tree         | Accuracy: 74.16% | ROC-AUC: 73.41%
 
 ---
 
-## 📈 Visualizations
-
-The project includes:
-- Dataset distribution and statistical summaries
-- Missing value heatmaps
-- Feature importance rankings
-- Confusion matrices for all models
-- ROC curves with AUC comparisons
-- Classification reports
-
----
-
-## 🔍 Model Selection Rationale
+##  Model Selection Rationale
 
 **Gradient Boosting** was selected as the final model because:
 
